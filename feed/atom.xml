@@ -6,11 +6,53 @@
 <title>Emma Juettner - Posts</title>
 <link rel="self" href="https://emmajuettner.com/feed/atom.xml" />
 <subtitle>The latest updates from Emma's website</subtitle>
-<updated>2026-09-01T00:00:00Z</updated>
+<updated>2026-12-08T00:00:00Z</updated>
 <author>
 	<name>Emma Juettner</name>
 </author>
 
+<entry>
+<title>Chromium Prevents File Upload in Small Windows</title>
+<link href="https://emmajuettner.com/posts/chromium-prevents-file-upload-small-windows/" />
+<id>https://emmajuettner.com/posts/chromium-prevents-file-upload-small-windows/</id>
+<summary>
+<![CDATA[
+TIL that Chromium-based browsers quietly prevent file inputs from working in small windows.
+]]>
+</summary>
+<content type="html">
+<![CDATA[
+<p>I stumbled across a relatively-new Chromium-specific browser quirk today that I want to document here, in case anyone else gets confused by the same thing.</p>
+<p>Let's say you have a website that opens a pop-up screen in a new, smaller window, and in that window there's a button that lets you upload a file. Here's a minimal <code>index.html</code> showing that:</p>
+<pre><code class="html language-html">&lt;!DOCTYPE html&gt;
+    &lt;head&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Some Website&lt;/h1&gt;
+        &lt;a href="./upload-popup.html" onclick="window.open(this.href, null,`width=300,height=200`);return false;"&gt;Configure Files&lt;/a&gt;
+    &lt;/body&gt;</code></pre>
+<p>And the corresponding <code>upload-popup.html</code> :</p>
+<pre><code class="html language-html">&lt;!DOCTYPE html&gt;
+    &lt;head&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;File Upload&lt;/h1&gt;
+        &lt;p&gt;Upload your file here:&lt;/p&gt;
+        &lt;input type="file"/&gt;
+    &lt;/body&gt;</code></pre>
+<p>When I open <code>index.html</code> in Firefox, this is what I see:</p>
+<img src="/img/screenshots/firefox-file-upload.gif" alt="A gif showing a basic HTML site. The user clicks on a button which opens a small pop-up window, then clicks a button in that window to upload a file, and a file picker opens."/>
+<p>Everything works as normal, the file upload input window opens so that I can select a file.</p>
+<p>But here's what happens in Chrome:</p>
+<img src="/img/screenshots/chrome-file-upload.gif" alt="A gif showing a basic HTML site. The user clicks on a button which opens a small pop-up window, then clicks a button in that window to upload a file, but nothing happens. Then they open the devtools console and you can see the error message described below."/>
+<p>It doesn't open the file upload input window. From the user's perspective, they just press the button and nothing happens. But in the browser console logs, you see this message "File chooser dialog was suppressed because the top-level window size is smaller than the minimum required size (400x300)." You'll note that in my original <code>index.html</code> file, I set the size of the pop-up window to 300x200, so it doesn't meet that minimum required size, and that's why Chromium blocks the file input.</p>
+<p>This change was implemented in a recent Chromium release. There's some more details about it in <a href="https://issues.chromium.org/issues/583188705">this issue report</a> which was closed as won't-fix. The change was implemented to address a <a href="https://issues.chromium.org/issues/479258455">vulnerability</a> that could allow attackers to mislead users into thinking that a file picker from a malicious pop-up has a different, legitimate origin by hiding the small pop-up behind the file picker while navigating the original window to a trusted site. The recommendation for website owners is to increase the size of any affected pop-ups so they are larger than the required minimum size. For users who are looking for a workaround, I was able to get past this by resizing the window so it's larger than 400x300 px.</p>
+<p>This also affects apps using WebView2, as discussed in <a href="https://github.com/MicrosoftEdge/WebView2Feedback/issues/5797">this issue</a>. That part was less relevant to my use case but I wanted to link it here in case someone else stumbles across this post looking for information.</p>
+
+]]>
+</content>
+<updated>2026-12-08T00:00:00Z</updated>
+</entry>
 <entry>
 <title>When The Shell Breaks Your Arrow Keys</title>
 <link href="https://emmajuettner.com/posts/when-the-shell-breaks-your-arrow-keys/" />
@@ -114,39 +156,6 @@ Here are some of my favorite veggies for loaded rice. I am deliberately using a 
 <updated>2026-08-14T00:00:00Z</updated>
 </entry>
 <entry>
-<title>Satirical Chatbots</title>
-<link href="https://emmajuettner.com/posts/satirical-chatbots/" />
-<id>https://emmajuettner.com/posts/satirical-chatbots/</id>
-<summary>
-<![CDATA[
-Non-AI web art that comments on AI chatbots.
-]]>
-</summary>
-<content type="html">
-<![CDATA[
-<p>Inspired by a <a href="https://friend.camp/@darius/117049346184936789">toot</a> from Darius Kazemi and the ensuing replies, I went down a rabbithole of satirical (non-AI) chatbots. These are art projects consisting of chat interfaces that either return deterministic responses or connect you to an actual human who responds to your prompts. Each one comments on the current AI hellscape in its own way. It's very "the medium is the message."</p>
-<p>Here are the ones I've found so far:</p>
-<ul>
-<li><a href="https://tinysubversions.com/ethical-assistant/">The Ethical Assistant</a> by Darius Kazemi</li>
-<li><a href="https://qwazix.com/ai">RubD AI</a> by qwazix</li>
-<li><a href="https://truthbot.antha.earth/">TruthBot</a> by Samantha Auciello</li>
-<li><a href="https://chattjb.org/">ChatTJB</a> by Tucker Bryant</li>
-<li><a href="https://youraislopbores.me/">your ai slop bores me</a> by Mihir Maroju</li>
-</ul>
-<p>I think these chatbots are an interesting way to reflect on what people want from AI vs what they're actually getting. Some people are looking for factual information. Some people are looking for a neutral third party to bounce ideas off of. Some people are looking for meaningful interpersonal connection. An AI chatbot is not really the best solution for meeting any of those needs, but billions of dollars are being poured into convincing people that it is. I think satirical chatbots like the ones above are useful provocations that hopefully make people think a little more about what they actually want from the tools they use.</p>
-<p>This reminds me a little bit of all the cool web art I saw in the mid-2010s/early 2020s that really played with the Twitter format. Twitter was a defining aspect of many people's online life during that period, and we saw an explosion of generative art Twitter bots (in large part because of easily accessible tools like Tracery and Cheap Bots Done Quick). There were also lots of people doing other interesting things with fiction in ways that relied on the Twitter/microblogging format. One example that springs to mind is <a href="https://x.com/JohannesTEvans/status/1348948627142684672">Johannes T. Evans's tweetfics</a>; his stories often started as a tweet that reads as an off-the-cuff story concept, but then in the following thread he would gradually develop it into a full piece of fiction. Another example is when Heather Flowers made a <a href="https://x.com/HTHRFLWRS/status/1350659887135645696">Twitter thread</a> that was a byzantine labyrinth of interconnected quote tweets. I think it's so cool when artists make a piece of art that really plays with the medium like that.</p>
-<p>As AI usage becomes more common, I wonder if we'll see more web art being created that does interesting things with a chatbot interface. Chatbots are increasingly becoming an everyday aspect of navigating the internet in the 2020s, even if you don't willingly engage with ChatGPT or the like. Every corporate website these days seems to have a customer support chatbot. Many of us are pushed by our employers to use AI chatbots. Even if we personally are able to abstain, the internet is increasingly full of the products of other people's AI chats. The Twitter format was extensively used for web art in the 2010s/early 2020s, and I think it's possible that the chatbot format could end up being used for a similar purpose by artists as we move into the late 2020s.</p>
-<p>On the other hand, though-- maybe not. Twitter had a few unique qualities that AI chatbots don't have:</p>
-<ul>
-<li>Twitter was a social platform, so when you made art there, you were placing the art within a social environment where it was natural for other people to interact with it. An AI chatbot is basically taking the place of human social interaction, so it doesn't exist in the same kind of social context that was useful for artists on Twitter.</li>
-<li>I think most great art that's in conversation with a particular medium comes from artists who use that medium a lot. People creating art on Twitter were typically also extremely active on Twitter as everyday users, which made them intimately familiar with the format. When I think of people making cool online art today, I doubt whether any of them are using AI chatbots regularly (for good reason!). And I suspect that heavy users of AI are not as likely to put a lot of time and effort into art that critiques or plays with the medium of chatbots, when they could just get the chatbot to produce some slop for them. Maybe that's an unfair generalization, but personally I haven't seen any examples that convince me otherwise. So you kind of have two mostly non-overlapping groups: one with the interest and expertise to make art that plays with a technological medium in an interesting way, and another with the experience of what it's like to spend vast amounts of time interacting with a chatbot.</li>
-</ul>
-<p>In any case, I'll be interested to see if/how this area of web art develops further. If you know of any cool non-AI art that incorporates or comments on the chatbot format in some way, I'd love to hear about it!</p>
-]]>
-</content>
-<updated>2026-08-09T00:00:00Z</updated>
-</entry>
-<entry>
 <title>On Professional Courage</title>
 <link href="https://emmajuettner.com/posts/on-professional-courage/" />
 <id>https://emmajuettner.com/posts/on-professional-courage/</id>
@@ -184,6 +193,74 @@ A response to a response to an email.
 ]]>
 </content>
 <updated>2026-08-09T00:00:00Z</updated>
+</entry>
+<entry>
+<title>Satirical Chatbots</title>
+<link href="https://emmajuettner.com/posts/satirical-chatbots/" />
+<id>https://emmajuettner.com/posts/satirical-chatbots/</id>
+<summary>
+<![CDATA[
+Non-AI web art that comments on AI chatbots.
+]]>
+</summary>
+<content type="html">
+<![CDATA[
+<p>Inspired by a <a href="https://friend.camp/@darius/117049346184936789">toot</a> from Darius Kazemi and the ensuing replies, I went down a rabbithole of satirical (non-AI) chatbots. These are art projects consisting of chat interfaces that either return deterministic responses or connect you to an actual human who responds to your prompts. Each one comments on the current AI hellscape in its own way. It's very "the medium is the message."</p>
+<p>Here are the ones I've found so far:</p>
+<ul>
+<li><a href="https://tinysubversions.com/ethical-assistant/">The Ethical Assistant</a> by Darius Kazemi</li>
+<li><a href="https://qwazix.com/ai">RubD AI</a> by qwazix</li>
+<li><a href="https://truthbot.antha.earth/">TruthBot</a> by Samantha Auciello</li>
+<li><a href="https://chattjb.org/">ChatTJB</a> by Tucker Bryant</li>
+<li><a href="https://youraislopbores.me/">your ai slop bores me</a> by Mihir Maroju</li>
+</ul>
+<p>I think these chatbots are an interesting way to reflect on what people want from AI vs what they're actually getting. Some people are looking for factual information. Some people are looking for a neutral third party to bounce ideas off of. Some people are looking for meaningful interpersonal connection. An AI chatbot is not really the best solution for meeting any of those needs, but billions of dollars are being poured into convincing people that it is. I think satirical chatbots like the ones above are useful provocations that hopefully make people think a little more about what they actually want from the tools they use.</p>
+<p>This reminds me a little bit of all the cool web art I saw in the mid-2010s/early 2020s that really played with the Twitter format. Twitter was a defining aspect of many people's online life during that period, and we saw an explosion of generative art Twitter bots (in large part because of easily accessible tools like Tracery and Cheap Bots Done Quick). There were also lots of people doing other interesting things with fiction in ways that relied on the Twitter/microblogging format. One example that springs to mind is <a href="https://x.com/JohannesTEvans/status/1348948627142684672">Johannes T. Evans's tweetfics</a>; his stories often started as a tweet that reads as an off-the-cuff story concept, but then in the following thread he would gradually develop it into a full piece of fiction. Another example is when Heather Flowers made a <a href="https://x.com/HTHRFLWRS/status/1350659887135645696">Twitter thread</a> that was a byzantine labyrinth of interconnected quote tweets. I think it's so cool when artists make a piece of art that really plays with the medium like that.</p>
+<p>As AI usage becomes more common, I wonder if we'll see more web art being created that does interesting things with a chatbot interface. Chatbots are increasingly becoming an everyday aspect of navigating the internet in the 2020s, even if you don't willingly engage with ChatGPT or the like. Every corporate website these days seems to have a customer support chatbot. Many of us are pushed by our employers to use AI chatbots. Even if we personally are able to abstain, the internet is increasingly full of the products of other people's AI chats. The Twitter format was extensively used for web art in the 2010s/early 2020s, and I think it's possible that the chatbot format could end up being used for a similar purpose by artists as we move into the late 2020s.</p>
+<p>On the other hand, though-- maybe not. Twitter had a few unique qualities that AI chatbots don't have:</p>
+<ul>
+<li>Twitter was a social platform, so when you made art there, you were placing the art within a social environment where it was natural for other people to interact with it. An AI chatbot is basically taking the place of human social interaction, so it doesn't exist in the same kind of social context that was useful for artists on Twitter.</li>
+<li>I think most great art that's in conversation with a particular medium comes from artists who use that medium a lot. People creating art on Twitter were typically also extremely active on Twitter as everyday users, which made them intimately familiar with the format. When I think of people making cool online art today, I doubt whether any of them are using AI chatbots regularly (for good reason!). And I suspect that heavy users of AI are not as likely to put a lot of time and effort into art that critiques or plays with the medium of chatbots, when they could just get the chatbot to produce some slop for them. Maybe that's an unfair generalization, but personally I haven't seen any examples that convince me otherwise. So you kind of have two mostly non-overlapping groups: one with the interest and expertise to make art that plays with a technological medium in an interesting way, and another with the experience of what it's like to spend vast amounts of time interacting with a chatbot.</li>
+</ul>
+<p>In any case, I'll be interested to see if/how this area of web art develops further. If you know of any cool non-AI art that incorporates or comments on the chatbot format in some way, I'd love to hear about it!</p>
+]]>
+</content>
+<updated>2026-08-09T00:00:00Z</updated>
+</entry>
+<entry>
+<title>Transit Tunes</title>
+<link href="https://emmajuettner.com/posts/transit-tunes/" />
+<id>https://emmajuettner.com/posts/transit-tunes/</id>
+<summary>
+<![CDATA[
+A playlist of excellent songs about trains and buses.
+]]>
+</summary>
+<content type="html">
+<![CDATA[
+<p>I like public transit and I like music, but I especially like music about public transit. In no particular order, here are some of my favorite transit tunes. </p>
+<h2 id="the-bus-is-late">The Bus Is Late</h2>
+<iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=1196623623/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/track=2122196531/transparent=true/" seamless><a href="https://satellitehigh.bandcamp.com/album/beebee-on-the-bus-a-split-ep">Beebee On the Bus (A Split EP) by Satellite High</a></iframe>
+<p>If you're an avid audio drama listener, you may recognize this first one as the Weather from an early episode of Welcome to Night Vale. "The Bus Is Late" by Satellite High is actually just one of an entire EP of songs about the bus. Another favorite track of mine from the album is "A Girl Who Loves Buses Too." I, too, am looking for a girl who likes buses too. </p>
+<iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=1196623623/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/track=3238843012/transparent=true/" seamless><a href="https://satellitehigh.bandcamp.com/album/beebee-on-the-bus-a-split-ep">Beebee On the Bus (A Split EP) by Satellite High</a></iframe>
+<h2 id="the-rail-replacement-bus">The Rail Replacement Bus</h2>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/790OgNMrlTw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p>Stop! Get off! Don't make a fuss! And listen to this song, because it's excellent. I wish I'd had this song to listen to on the multiple Chicago-to-Milwaukee Amtrak train trips I've taken that ended up getting substituted with buses! </p>
+<h2 id="trenulețul">Trenulețul</h2>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bGNT5Uh-WKw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p>I love a fiddle and I love it even more when it's on a train. This was Moldova's entry in Eurovision back in 2022, and they placed seventh. Personally I think they deserved a higher ranking than that, because this song absolutely slaps.</p>
+<h2 id="the-city-of-new-orleans">The City of New Orleans</h2>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ibGMTkIcN0w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p>Arlo Guthrie's recording of "The City of New Orleans" from his live concert album with Pete Seeger is the canonical version of this song for me. My mom had this album when I was little and I must have listened to it hundreds of times. My favorite line is the play on words in "The conductor sings his songs again / The passengers will please refrain."</p>
+<h2 id="thomas-the-tank-engine-theme-song">Thomas the Tank Engine Theme Song</h2>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WUNL7PjBr8U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p>Seriously though, the Thomas the Tank Engine theme is actually such a bop?? There is a rich vein of mashups on Youtube of this song with other pop songs. One of my favorites is <a href="https://youtu.be/maK7AgGm0Xw">Thomas Writes Sins Not Tragedies</a> (it just works so well!!).</p>
+<h2 id="bonus-i-lost-my-mind">Bonus: I Lost My Mind</h2>
+<iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=2890145462/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/track=1865553226/transparent=true/" seamless><a href="https://cecilemclorinsalvant.bandcamp.com/album/ghost-song">Ghost Song by Cecile McLorin Salvant</a></iframe>
+<p>Ok, this song is not technically about transit in any way, but it sounds so much like a train. Just listen to the steady chugging of "I lost... my mind... can you... help me... find my... mind," and the steam-whistle-esque high sustained notes later in the song. I think of it as a train song even though really it's not.</p>
+]]>
+</content>
+<updated>2026-08-04T00:00:00Z</updated>
 </entry>
 <entry>
 <title>Commentary on the Gas Town Sequel</title>
@@ -279,41 +356,6 @@ In which I read Steve Yegge's latest vibe coding manifesto and have opinions abo
 <p>He proceeds to back this up with the argument that game studios sometimes work in a similar manner. And I can't help but think— cool, but what if you're not building video games? No disrespect to game developers, but that is an industry where the potential real-world consequences of fucking up are relatively limited compared with many other industries. What if you're building software that manages people's health data, or moves people's money around, or interacts with the physical environment like IoT devices? If your merge checks are taking too long, it is not a viable solution to just skip the checks and push to main. I have seen teams do that and it tends to go poorly, and often slows things down more than validating the change properly would have. </p>
 <hr />
 <p>I'll stop here for now. I have not yet read Yegge's <a href="https://yegge.ai/essays/model-welfare/">related blog post on model welfare</a>, because I think I've gotten worked up enough for one day. For now, I'm going to log off, make a cup of tea, do some mending, and try to forget about AI for a little while. I sincerely wish that Yegge would do the same.</p>
-]]>
-</content>
-<updated>2026-08-04T00:00:00Z</updated>
-</entry>
-<entry>
-<title>Transit Tunes</title>
-<link href="https://emmajuettner.com/posts/transit-tunes/" />
-<id>https://emmajuettner.com/posts/transit-tunes/</id>
-<summary>
-<![CDATA[
-A playlist of excellent songs about trains and buses.
-]]>
-</summary>
-<content type="html">
-<![CDATA[
-<p>I like public transit and I like music, but I especially like music about public transit. In no particular order, here are some of my favorite transit tunes. </p>
-<h2 id="the-bus-is-late">The Bus Is Late</h2>
-<iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=1196623623/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/track=2122196531/transparent=true/" seamless><a href="https://satellitehigh.bandcamp.com/album/beebee-on-the-bus-a-split-ep">Beebee On the Bus (A Split EP) by Satellite High</a></iframe>
-<p>If you're an avid audio drama listener, you may recognize this first one as the Weather from an early episode of Welcome to Night Vale. "The Bus Is Late" by Satellite High is actually just one of an entire EP of songs about the bus. Another favorite track of mine from the album is "A Girl Who Loves Buses Too." I, too, am looking for a girl who likes buses too. </p>
-<iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=1196623623/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/track=3238843012/transparent=true/" seamless><a href="https://satellitehigh.bandcamp.com/album/beebee-on-the-bus-a-split-ep">Beebee On the Bus (A Split EP) by Satellite High</a></iframe>
-<h2 id="the-rail-replacement-bus">The Rail Replacement Bus</h2>
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/790OgNMrlTw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p>Stop! Get off! Don't make a fuss! And listen to this song, because it's excellent. I wish I'd had this song to listen to on the multiple Chicago-to-Milwaukee Amtrak train trips I've taken that ended up getting substituted with buses! </p>
-<h2 id="trenulețul">Trenulețul</h2>
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bGNT5Uh-WKw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p>I love a fiddle and I love it even more when it's on a train. This was Moldova's entry in Eurovision back in 2022, and they placed seventh. Personally I think they deserved a higher ranking than that, because this song absolutely slaps.</p>
-<h2 id="the-city-of-new-orleans">The City of New Orleans</h2>
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ibGMTkIcN0w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p>Arlo Guthrie's recording of "The City of New Orleans" from his live concert album with Pete Seeger is the canonical version of this song for me. My mom had this album when I was little and I must have listened to it hundreds of times. My favorite line is the play on words in "The conductor sings his songs again / The passengers will please refrain."</p>
-<h2 id="thomas-the-tank-engine-theme-song">Thomas the Tank Engine Theme Song</h2>
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WUNL7PjBr8U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p>Seriously though, the Thomas the Tank Engine theme is actually such a bop?? There is a rich vein of mashups on Youtube of this song with other pop songs. One of my favorites is <a href="https://youtu.be/maK7AgGm0Xw">Thomas Writes Sins Not Tragedies</a> (it just works so well!!).</p>
-<h2 id="bonus-i-lost-my-mind">Bonus: I Lost My Mind</h2>
-<iframe style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=2890145462/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/track=1865553226/transparent=true/" seamless><a href="https://cecilemclorinsalvant.bandcamp.com/album/ghost-song">Ghost Song by Cecile McLorin Salvant</a></iframe>
-<p>Ok, this song is not technically about transit in any way, but it sounds so much like a train. Just listen to the steady chugging of "I lost... my mind... can you... help me... find my... mind," and the steam-whistle-esque high sustained notes later in the song. I think of it as a train song even though really it's not.</p>
 ]]>
 </content>
 <updated>2026-08-04T00:00:00Z</updated>
@@ -1479,42 +1521,6 @@ DO NOT DISCARD
 <updated>2021-08-15T00:00:00Z</updated>
 </entry>
 <entry>
-<title>Bears have adjectives</title>
-<link href="https://emmajuettner.com/posts/bears-have-adjectives/" />
-<id>https://emmajuettner.com/posts/bears-have-adjectives/</id>
-<summary>
-<![CDATA[
-Collage Poem. An important PSA about bears.
-]]>
-</summary>
-<content type="html">
-<![CDATA[
-<img src="/img/collage/bears-have-adjectives.jpeg" alt="a collage on green construction paper with several large landscape photos, snippets of text scattered across the page, and a tiny photo of a brown bear in the center; full transcription below"/>
-
-<div class="box">
-<details>
-<summary>Transcription</summary>
-<p>
-Please read!<br/>
-Bears have adjectives,<br/>
-Sun-drenched<br/>
-transporting, hypnotically beautiful<br/>
-Magnificent<br/>
-Glowing!<br/>
-in a floral state of mind<br/>
-pretty<br/>
-Uncondemned<br/>
-of cosmic proportions!<br/>
-</p>
-</details>
-</div>
-
-<a href="/collage-poetry">More collage poetry</a>
-]]>
-</content>
-<updated>2020-02-01T00:00:00Z</updated>
-</entry>
-<entry>
 <title>VI. — A counterexample</title>
 <link href="https://emmajuettner.com/posts/vi-a-counterexample/" />
 <id>https://emmajuettner.com/posts/vi-a-counterexample/</id>
@@ -1565,6 +1571,42 @@ we will need the following lemma.<br/>
 Lemma 5.8. — Apparently Jim is not Jim.<br/>
 Proof. — The reader should<br/>
 CHECK YOUR OTHER LEFT POCKET
+</p>
+</details>
+</div>
+
+<a href="/collage-poetry">More collage poetry</a>
+]]>
+</content>
+<updated>2020-02-01T00:00:00Z</updated>
+</entry>
+<entry>
+<title>Bears have adjectives</title>
+<link href="https://emmajuettner.com/posts/bears-have-adjectives/" />
+<id>https://emmajuettner.com/posts/bears-have-adjectives/</id>
+<summary>
+<![CDATA[
+Collage Poem. An important PSA about bears.
+]]>
+</summary>
+<content type="html">
+<![CDATA[
+<img src="/img/collage/bears-have-adjectives.jpeg" alt="a collage on green construction paper with several large landscape photos, snippets of text scattered across the page, and a tiny photo of a brown bear in the center; full transcription below"/>
+
+<div class="box">
+<details>
+<summary>Transcription</summary>
+<p>
+Please read!<br/>
+Bears have adjectives,<br/>
+Sun-drenched<br/>
+transporting, hypnotically beautiful<br/>
+Magnificent<br/>
+Glowing!<br/>
+in a floral state of mind<br/>
+pretty<br/>
+Uncondemned<br/>
+of cosmic proportions!<br/>
 </p>
 </details>
 </div>

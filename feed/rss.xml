@@ -8,6 +8,17 @@
 <description>The latest updates from Emma's website</description>
 
 <item>
+<title>Chromium Prevents File Upload in Small Windows</title>
+<link>https://emmajuettner.com/posts/chromium-prevents-file-upload-small-windows/</link>
+<guid>https://emmajuettner.com/posts/chromium-prevents-file-upload-small-windows/</guid>
+<description>
+<![CDATA[
+TIL that Chromium-based browsers quietly prevent file inputs from working in small windows.
+]]>
+</description>
+<pubDate>2026-12-08T00:00:00Z</pubDate>
+</item>
+<item>
 <title>When The Shell Breaks Your Arrow Keys</title>
 <link>https://emmajuettner.com/posts/when-the-shell-breaks-your-arrow-keys/</link>
 <guid>https://emmajuettner.com/posts/when-the-shell-breaks-your-arrow-keys/</guid>
@@ -30,17 +41,6 @@ My contribution to the Small Web Potluck.
 <pubDate>2026-08-14T00:00:00Z</pubDate>
 </item>
 <item>
-<title>Satirical Chatbots</title>
-<link>https://emmajuettner.com/posts/satirical-chatbots/</link>
-<guid>https://emmajuettner.com/posts/satirical-chatbots/</guid>
-<description>
-<![CDATA[
-Non-AI web art that comments on AI chatbots.
-]]>
-</description>
-<pubDate>2026-08-09T00:00:00Z</pubDate>
-</item>
-<item>
 <title>On Professional Courage</title>
 <link>https://emmajuettner.com/posts/on-professional-courage/</link>
 <guid>https://emmajuettner.com/posts/on-professional-courage/</guid>
@@ -52,15 +52,15 @@ A response to a response to an email.
 <pubDate>2026-08-09T00:00:00Z</pubDate>
 </item>
 <item>
-<title>Commentary on the Gas Town Sequel</title>
-<link>https://emmajuettner.com/posts/gas-town-sequel/</link>
-<guid>https://emmajuettner.com/posts/gas-town-sequel/</guid>
+<title>Satirical Chatbots</title>
+<link>https://emmajuettner.com/posts/satirical-chatbots/</link>
+<guid>https://emmajuettner.com/posts/satirical-chatbots/</guid>
 <description>
 <![CDATA[
-In which I read Steve Yegge's latest vibe coding manifesto and have opinions about it.
+Non-AI web art that comments on AI chatbots.
 ]]>
 </description>
-<pubDate>2026-08-04T00:00:00Z</pubDate>
+<pubDate>2026-08-09T00:00:00Z</pubDate>
 </item>
 <item>
 <title>Transit Tunes</title>
@@ -69,6 +69,17 @@ In which I read Steve Yegge's latest vibe coding manifesto and have opinions abo
 <description>
 <![CDATA[
 A playlist of excellent songs about trains and buses.
+]]>
+</description>
+<pubDate>2026-08-04T00:00:00Z</pubDate>
+</item>
+<item>
+<title>Commentary on the Gas Town Sequel</title>
+<link>https://emmajuettner.com/posts/gas-town-sequel/</link>
+<guid>https://emmajuettner.com/posts/gas-town-sequel/</guid>
+<description>
+<![CDATA[
+In which I read Steve Yegge's latest vibe coding manifesto and have opinions about it.
 ]]>
 </description>
 <pubDate>2026-08-04T00:00:00Z</pubDate>
@@ -261,23 +272,23 @@ Collage Poem. An important warning and a sales pitch.
 <pubDate>2021-08-15T00:00:00Z</pubDate>
 </item>
 <item>
-<title>Bears have adjectives</title>
-<link>https://emmajuettner.com/posts/bears-have-adjectives/</link>
-<guid>https://emmajuettner.com/posts/bears-have-adjectives/</guid>
-<description>
-<![CDATA[
-Collage Poem. An important PSA about bears.
-]]>
-</description>
-<pubDate>2020-02-01T00:00:00Z</pubDate>
-</item>
-<item>
 <title>VI. — A counterexample</title>
 <link>https://emmajuettner.com/posts/vi-a-counterexample/</link>
 <guid>https://emmajuettner.com/posts/vi-a-counterexample/</guid>
 <description>
 <![CDATA[
 Collage Poem. Basically sci-fi flash fiction masquerading as a logical proof.
+]]>
+</description>
+<pubDate>2020-02-01T00:00:00Z</pubDate>
+</item>
+<item>
+<title>Bears have adjectives</title>
+<link>https://emmajuettner.com/posts/bears-have-adjectives/</link>
+<guid>https://emmajuettner.com/posts/bears-have-adjectives/</guid>
+<description>
+<![CDATA[
+Collage Poem. An important PSA about bears.
 ]]>
 </description>
 <pubDate>2020-02-01T00:00:00Z</pubDate>

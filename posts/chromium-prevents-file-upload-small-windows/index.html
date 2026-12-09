@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Chromium Prevents File Upload in Small Windows - Emma Juettner</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="icon" href="/Favicon.ico" />
+    <link id="base-styles" rel="stylesheet" type="text/css" href="/css/base-styles.css">
+	<link id="style-light" disabled rel="stylesheet" href="/css/light-theme.css" />
+	<link id="style-dark" rel="stylesheet" href="/css/dark-theme.css" />
+	<link id="style-halloween" rel="stylesheet" href="/css/halloween-theme.css" />
+	<script src="/js/theme.js" type="text/javascript"></script>
+	<link rel="me" href="https://social.emmajuettner.com" />
+	<link rel="alternate" type="application/rss+xml" title="Emma Juettner - Posts" href="/feed/rss.xml" />
+	<link rel="alternate" type="application/atom+xml" title="Emma Juettner - Posts" href="/feed/atom.xml" />
+	<link rel="alternate" type="application/rss+xml" title="Emma Juettner - Short Story Recommendations" href="/feed/short-story-recommendations-rss.xml" />
+	<link rel="alternate" type="application/rss+xml" title="Emma Juettner - Tech Stories" href="/feed/tech-stories-rss.xml" />
+	<link rel="human-json" href="/human.json">
+</head>
+
+<!-- this website is a work in progress, please pardon any mess :) -->
+
+<body id="chromium-prevents-file-upload-small-windows">
+
+<div id="container">
+
+<div id="topBar"><button onclick="theme_set('light');theme_save('light');return false;">light mode</button>  
+				<button onclick="theme_set('dark');theme_save('dark');return false;">dark mode</button>
+				<button onclick="theme_set('halloween');theme_save('halloween');return false;">halloween mode</button>
+				<button onclick="theme_set('naked');theme_save('naked');return false;">plain html mode</button>
+</div>
+
+<div id="flex">
+
+<aside id="leftSidebar">
+	<h2><a href="/">Emma Juettner</a></h2>
+		<p>You can receive the <a href="/posts">latest posts</a>
+		via my <a href="/feed/rss.xml">RSS</a> or <a href="/feed/atom.xml">Atom</a> feeds.
+	<h2>Pages</h2>
+	<ul>
+		<li><a href="/collage-poetry">Collage poetry</a></li>
+		<li><a href="/generative-art">Generative art</a></li>
+		<li><a href="/recipes">Recipes</a></li>
+		<li><a href="/short-story-recommendations">Short story recommendations</a></li>
+		<li><a href="/tech-stories">Tech stories</a></li>
+		<li><a href="/knitting-notes">Knitting notes</a></li>
+		<li><a href="/fediverse-smallweb-resources">Fediverse & Smallweb Resources</a></li>
+		<li><a href="/contact">Contact info</a></li>
+	</ul>
+</aside>
+
+<main>
+<article>
+<h1><a href="/posts/chromium-prevents-file-upload-small-windows/">Chromium Prevents File Upload in Small Windows</a></h1>
+<p class="meta">Published on 2026-12-08 by <b>Emma Juettner</b></p>
+<p>I stumbled across a relatively-new Chromium-specific browser quirk today that I want to document here, in case anyone else gets confused by the same thing.</p>
+<p>Let's say you have a website that opens a pop-up screen in a new, smaller window, and in that window there's a button that lets you upload a file. Here's a minimal <code>index.html</code> showing that:</p>
+<pre><code class="html language-html">&lt;!DOCTYPE html&gt;
+    &lt;head&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Some Website&lt;/h1&gt;
+        &lt;a href="./upload-popup.html" onclick="window.open(this.href, null,`width=300,height=200`);return false;"&gt;Configure Files&lt;/a&gt;
+    &lt;/body&gt;</code></pre>
+<p>And the corresponding <code>upload-popup.html</code> :</p>
+<pre><code class="html language-html">&lt;!DOCTYPE html&gt;
+    &lt;head&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;File Upload&lt;/h1&gt;
+        &lt;p&gt;Upload your file here:&lt;/p&gt;
+        &lt;input type="file"/&gt;
+    &lt;/body&gt;</code></pre>
+<p>When I open <code>index.html</code> in Firefox, this is what I see:</p>
+<img src="/img/screenshots/firefox-file-upload.gif" alt="A gif showing a basic HTML site. The user clicks on a button which opens a small pop-up window, then clicks a button in that window to upload a file, and a file picker opens."/>
+<p>Everything works as normal, the file upload input window opens so that I can select a file.</p>
+<p>But here's what happens in Chrome:</p>
+<img src="/img/screenshots/chrome-file-upload.gif" alt="A gif showing a basic HTML site. The user clicks on a button which opens a small pop-up window, then clicks a button in that window to upload a file, but nothing happens. Then they open the devtools console and you can see the error message described below."/>
+<p>It doesn't open the file upload input window. From the user's perspective, they just press the button and nothing happens. But in the browser console logs, you see this message "File chooser dialog was suppressed because the top-level window size is smaller than the minimum required size (400x300)." You'll note that in my original <code>index.html</code> file, I set the size of the pop-up window to 300x200, so it doesn't meet that minimum required size, and that's why Chromium blocks the file input.</p>
+<p>This change was implemented in a recent Chromium release. There's some more details about it in <a href="https://issues.chromium.org/issues/583188705">this issue report</a> which was closed as won't-fix. The change was implemented to address a <a href="https://issues.chromium.org/issues/479258455">vulnerability</a> that could allow attackers to mislead users into thinking that a file picker from a malicious pop-up has a different, legitimate origin by hiding the small pop-up behind the file picker while navigating the original window to a trusted site. The recommendation for website owners is to increase the size of any affected pop-ups so they are larger than the required minimum size. For users who are looking for a workaround, I was able to get past this by resizing the window so it's larger than 400x300 px.</p>
+<p>This also affects apps using WebView2, as discussed in <a href="https://github.com/MicrosoftEdge/WebView2Feedback/issues/5797">this issue</a>. That part was less relevant to my use case but I wanted to link it here in case someone else stumbles across this post looking for information.</p>
+
+</article>
+
+</main>
+
+</div>
+
+<footer id="footer" style="margin-top: 10px;">
+<p>This website was last updated December 9, 2026.</p>
+<p><a href="/colophon">Colophon</a></p>
+</footer>
+</div>
+</body>
+</html>
